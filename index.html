@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0a1f14">
+    <meta name="description"
+        content="مسلم ليبيا - تطبيق إسلامي شامل | القرآن الكريم برواية قالون، فتاوى ليبية، مواقيت صلاة دقيقة">
+    <title>مسلم ليبيا | Muslim Libya</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌙</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Cairo:wght@200;300;400;500;600;700;800;900&family=Outfit:wght@100;300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="theme-dark">
+    <!-- Background Effects -->
+    <div class="app-bg-overlay">
+        <div class="gradient-sphere"></div>
+        <div class="noise-overlay"></div>
+    </div>
+
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <div class="splash-logo">
+            <div class="splash-crescent">☪</div>
+            <h1 class="splash-title">مسلم ليبيا</h1>
+            <p class="splash-sub">MUSLIM LIBYA</p>
+            <div class="splash-loader">
+                <div class="loader-dot"></div>
+            </div>
+            <p style="margin-top: 30px; font-size: 0.8rem; color: var(--text-secondary); opacity: 0.7;">Developed by
+                Youssef Al-Sayed</p>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="main-app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="brand-icon">☪</div>
+                <div class="brand-text">
+                    <span data-i18n="brand">مسلم ليبيا</span>
+                    <small id="cityName" data-i18n="cityLoading">جاري جلب الموقع...</small>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button id="syncBtn" class="chip ghost" title="Sync cloud" aria-label="Sync">
+                    <span id="syncDot" class="status-dot"></span>
+                    <span data-i18n="sync">مزامنة</span>
+                </button>
+                <button id="langToggle" class="chip" aria-label="language">AR/EN</button>
+                <button id="themeToggle" class="chip" aria-label="theme">🌙</button>
+            </div>
+        </header>
+
+        <main class="main-content">
+
+            <!-- ===== DASHBOARD ===== -->
+            <section id="dashboard" class="section active">
+                <div class="time-card glass">
+                    <div id="hijriDate" class="date-hijri">-- ----- ----</div>
+                    <div id="currentTime" class="time-display">--:--</div>
+                    <div id="gregorianDate" class="date-gregorian">-- ----- ----</div>
+                </div>
+
+                <!-- Imsak / Iftar Lock -->
+                <div id="imsakCard" class="glass locked imsak-card">
+                    <div class="imsak-header">
+                        <span class="lock-icon">🔒</span>
+                        <div class="imsak-titles">
+                            <div id="imsakLockText" data-i18n="imsakLocked">السحور والإفطار مقفلان</div>
+                            <small id="imsakSubText">يُفتح تلقائياً مع دخول شهر رمضان</small>
+                        </div>
+                    </div>
+                    <div class="imsak-grid">
+                        <div class="imsak-item">
+                            <div class="imsak-label" data-i18n="imsak">إمساك</div>
+                            <div id="imsakTime" class="imsak-time">--:--</div>
+                        </div>
+                        <div class="imsak-item">
+                            <div class="imsak-label" data-i18n="iftar">إفطار</div>
+                            <div id="iftarTime" class="imsak-time">--:--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="next-prayer-card glass">
+                    <div class="next-prayer-label" data-i18n="nextPrayer">الصلاة القادمة</div>
+                    <strong id="nextPrayerName">--</strong>
+                    <div id="countdown">00:00:00</div>
+                </div>
+
+                <div class="prayer-grid">
+                    <div class="p-card glass" id="p-fajr">
+                        <span class="p-time" id="fajrTime">--:--</span>
+                        <span class="p-name">الفجر</span>
+                    </div>
+                    <div class="p-card glass" id="p-sunrise">
+                        <span class="p-time" id="sunriseTime">--:--</span>
+                        <span class="p-name">الشروق</span>
+                    </div>
+                    <div class="p-card glass" id="p-dhuhr">
+                        <span class="p-time" id="dhuhrTime">--:--</span>
+                        <span class="p-name">الظهر</span>
+                    </div>
+                    <div class="p-card glass" id="p-asr">
+                        <span class="p-time" id="asrTime">--:--</span>
+                        <span class="p-name">العصر</span>
+                    </div>
+                    <div class="p-card glass" id="p-maghrib">
+                        <span class="p-time" id="maghribTime">--:--</span>
+                        <span class="p-name">المغرب</span>
+                    </div>
+                    <div class="p-card glass" id="p-isha">
+                        <span class="p-time" id="ishaTime">--:--</span>
+                        <span class="p-name">العشاء</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== QURAN ===== -->
+            <section id="quran" class="section">
+                <div class="glass quran-controls">
+                    <h2 class="section-title">📖 القرآن الكريم</h2>
+                    <div class="controls-row">
+                        <select id="surahSelect" class="q-select">
+                            <option value="">-- اختر السورة --</option>
+                        </select>
+                    </div>
+                    <div class="quran-search-bar">
+                        <input type="text" id="quranSearchInput" placeholder="بحث في السور...">
+                    </div>
+                    <div class="quran-settings-row">
+                        <div class="font-controls">
+                            <button id="decreaseFont" class="font-btn">A-</button>
+                            <span id="fontDisplay">24px</span>
+                            <button id="increaseFont" class="font-btn">A+</button>
+                        </div>
+                        <button id="bookmarkJump" class="chip ghost">🔖 الانتقال للمحفظ</button>
+                    </div>
+                    <div class="khatma-row">
+                        <div id="khatmaProgress" class="chip ghost">ختمة: 0/114</div>
+                        <button id="markSurahBtn" class="chip">تمييز كمقروء</button>
+                        <button id="resetKhatmaBtn" class="chip danger">إعادة</button>
+                    </div>
+                </div>
+                <div id="quranText" class="quran-display glass">
+                    <div class="empty-state">
+                        <div class="empty-icon">📖</div>
+                        <p>اختر سورة للبدء بالقراءة</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== FATWA SEARCH ===== -->
+            <section id="fatwa" class="section">
+                <div class="glass fatwa-search-area">
+                    <h2 class="section-title">⚖️ فتاوى وأحكام ليبية</h2>
+                    <p class="section-desc">بحث فوري في قاعدة بيانات فتاوى المذهب المالكي</p>
+                    <div class="search-box">
+                        <input type="text" id="fatwaSearchInput" class="search-input"
+                            placeholder="ابحث عن موضوع (مثلاً: الصلاة، الزكاة)...">
+                        <button id="searchFatwaBtn" class="search-btn">🔍</button>
+                    </div>
+                    <div class="fatwa-links">
+                        <a href="https://aliftaa.ly/" target="_blank">زيارة موقع دار الإفتاء الليبية الرسمي &rarr;</a>
+                    </div>
+                </div>
+                <div id="fatwaResults" class="results-area">
+                    <!-- Results will be injected here -->
+                </div>
+            </section>
+
+            <!-- ===== TAFSIR (QALOON) ===== -->
+            <section id="tafsir" class="section">
+                <div class="glass tafsir-header">
+                    <h2 class="section-title">📜 التفسير (رواية قالون)</h2>
+                    <p class="section-desc">النص القرآني المعتمد في ليبيا مع تفسير الجلالين</p>
+                    <select id="tafsirSurahSelect" class="q-select">
+                        <option value="">-- اختر السورة --</option>
+                    </select>
+                    <button id="getTafsirBtn" class="main-action-btn">عرض التفسير والنص</button>
+                </div>
+                <div id="tafsirContent" class="results-area"></div>
+            </section>
+
+            <!-- ===== QIBLA ===== -->
+            <section id="qibla" class="section">
+                <div class="glass tilt-card" style="text-align:center;">
+                    <h2 class="section-title">🧭 القبلة الذكية</h2>
+                    <div class="compass-hud">
+                        <div class="compass-glass">
+                            <div class="compass-dial" id="compassDial">
+                                <span class="cardinal n">N</span>
+                                <span class="cardinal s">S</span>
+                                <span class="cardinal e">E</span>
+                                <span class="cardinal w">W</span>
+                                <div id="qiblaMarker" class="qibla-marker">
+                                    <div class="kaaba-icon">🕋</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="qibla-info-grid">
+                        <div class="info-item">
+                            <div class="info-label">اتجاه القبلة</div>
+                            <div id="qiblaAngle" class="info-value">--°</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">بوصلة الهاتف</div>
+                            <div id="phoneHeading" class="info-value">--°</div>
+                        </div>
+                    </div>
+                    <button id="startCompassBtn" class="main-action-btn pulse">بدء تفعيل البوصلة</button>
+                    <small class="compass-hint">يرجى تحريك الهاتف بشكل (8) لمعايرة البوصلة</small>
+                </div>
+            </section>
+
+            <!-- ===== TASBEEH ===== -->
+            <section id="tasbeeh" class="section">
+                <div class="glass tasbeeh-container">
+                    <h2 class="section-title">📿 السبحة الإلكترونية</h2>
+                    <div class="tasbeeh-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">المجموع</span>
+                            <span id="tasbeehTotal" class="stat-val">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">اليوم</span>
+                            <span id="tasbeehToday" class="stat-val">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">الهدف</span>
+                            <span id="tasbeehGoal" class="stat-val">100</span>
+                        </div>
+                    </div>
+                    <div id="counterDisplay" class="counter-display">0</div>
+                    <div class="tasbeeh-actions">
+                        <button id="tasbeehReset" class="btn-icon">🔄</button>
+                        <button id="tasbeehBtn" class="tasbeeh-trigger">
+                            <div class="trigger-inner">سبّح</div>
+                        </button>
+                        <button id="tasbeehSettings" class="btn-icon">⚙️</button>
+                    </div>
+                    <div class="dhikr-selector">
+                        <select id="dhikrSelect" class="q-select">
+                            <option value="سبحان الله">سبحان الله</option>
+                            <option value="الحمد لله">الحمد لله</option>
+                            <option value="الله أكبر">الله أكبر</option>
+                            <option value="أستغفر الله">أستغفر الله</option>
+                            <option value="لا إله إلا الله">لا إله إلا الله</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ZAKAT ===== -->
+            <section id="zakat" class="section">
+                <div class="glass zakat-container">
+                    <h2 class="section-title">💰 حساب الزكاة</h2>
+                    <div class="zakat-tabs">
+                        <button class="z-tab active" data-type="cash">نقود</button>
+                        <button class="z-tab" data-type="gold">ذهب/فضة</button>
+                        <button class="z-tab" data-type="trade">تجارة</button>
+                    </div>
+
+                    <div id="zakatContent" class="zakat-input-area">
+                        <div id="zakatCash" class="z-form-section">
+                            <label>المبلغ المتوفر (د.ل):</label>
+                            <input type="number" id="cashAmount" class="search-input" placeholder="أدخل المبلغ">
+                        </div>
+                        <div id="zakatGold" class="z-form-section hidden">
+                            <label>وزن الذهب عيار 24 (جرام):</label>
+                            <input type="number" id="goldWeight" class="search-input" placeholder="أدخل الوزن">
+                            <label>وزن الفضة (جرام):</label>
+                            <input type="number" id="silverWeight" class="search-input" placeholder="أدخل الوزن">
+                        </div>
+                    </div>
+
+                    <div class="nisab-info">
+                        <span id="nisabValue">نصاب الزكاة الحالي: جاري التحديث...</span>
+                    </div>
+
+                    <button id="calcZakatBtn" class="main-action-btn">احسب الزكاة</button>
+
+                    <div id="zakatResult" class="hidden result-box">
+                        <div class="result-row">
+                            <span>الزكاة المستحقة:</span>
+                            <strong id="zakatDue">0.00 د.ل</strong>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== ADHKAR & DUAS ===== -->
+            <section id="adhkar" class="section">
+                <div class="glass adhkar-header">
+                    <h2 class="section-title" data-i18n="addhkarTitle">الأذكار والأدعية</h2>
+                    <div class="adhkar-search">
+                        <input type="text" id="adhkarSearch" placeholder="بحث في الأذكار...">
+                    </div>
+                    <div class="chip-row">
+                        <button class="chip" data-adhkar="صباح">صباح</button>
+                        <button class="chip" data-adhkar="مساء">مساء</button>
+                        <button class="chip" data-adhkar="نوم">النوم</button>
+                        <button class="chip" data-adhkar="سفر">السفر</button>
+                    </div>
+                </div>
+                <div id="adhkarList" class="adhkar-list"></div>
+            </section>
+
+            <!-- ===== AUDIO ===== -->
+            <section id="audio" class="section">
+                <div class="glass audio-viewer">
+                    <h2 class="section-title" data-i18n="audioTitle">المكتبة الصوتية</h2>
+                    <div class="audio-tabs">
+                        <button class="a-tab active" data-src="recitations">تلاوات</button>
+                        <button class="a-tab" data-src="adhan">أذان</button>
+                    </div>
+                    <div class="audio-list" id="audioList">
+                        <div class="audio-card">
+                            <div class="audio-info">
+                                <strong>سورة الملك</strong>
+                                <small>إسلام صبحي</small>
+                            </div>
+                            <audio controls preload="none"
+                                src="https://cdn.islamic.network/quran/audio/128/ar.islamsobhi/067.mp3"></audio>
+                        </div>
+                        <div class="audio-card">
+                            <div class="audio-info">
+                                <strong>أذان الفجر</strong>
+                                <small>مشاري العفاسي</small>
+                            </div>
+                            <audio controls preload="none"
+                                src="https://cdn.islamic.network/adhan/mp3/adhan-mishary-alfasy-fajr.mp3"></audio>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== IMSAKIA ===== -->
+            <section id="imsakia" class="section">
+                <div class="glass">
+                    <h2 class="section-title" data-i18n="imsakiaTitle">إمساكية رمضان</h2>
+                    <p class="section-desc">جدول كامل للإمساك والإفطار (يتم التحديث حسب الموقع)</p>
+                    <button id="loadImsakiaBtn" class="main-action-btn">تحميل الإمساكية</button>
+                </div>
+                <div id="imsakiaTable" class="imsakia-table"></div>
+            </section>
+
+            <!-- ===== SETTINGS ===== -->
+            <section id="settings" class="section">
+                <div class="glass settings-pane">
+                    <h2 class="section-title" data-i18n="settingsTitle">الإعدادات</h2>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <span>اللغة / Language</span>
+                            <small>عربي / English</small>
+                        </div>
+                        <button id="langToggle2" class="chip">AR/EN</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <span>المظهر الليلى</span>
+                            <small>تبديل الوضع الداكن/الفاتح</small>
+                        </div>
+                        <button id="themeToggle2" class="chip">🌙</button>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-label">
+                            <span>إشعارات الأذان</span>
+                            <small>تنبيه عند كل صلاة</small>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" id="adhanToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="about-section">
+                        <h3>عن التطبيق</h3>
+                        <p>تطبيق "مسلم ليبيا" هو منصة إسلامية شاملة تهدف لخدمة المستخدم الليبي بدقة عالية.</p>
+                        <div class="dev-info">
+                            <strong>تصميم وتطوير:</strong>
+                            <span>يوسف السيد - مبرمج ومطور واجهات ذكاء اصطناعي</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-section="dashboard">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">الرئيسية</span>
+            </button>
+            <button class="nav-btn" data-section="quran">
+                <span class="nav-icon">📖</span>
+                <span class="nav-text">القرآن</span>
+            </button>
+            <button class="nav-btn" data-section="fatwa">
+                <span class="nav-icon">⚖️</span>
+                <span class="nav-text">فتاوى</span>
+            </button>
+            <button class="nav-btn" data-section="tafsir">
+                <span class="nav-icon">📜</span>
+                <span class="nav-text">تفسير</span>
+            </button>
+            <button class="nav-btn" data-section="qibla">
+                <span class="nav-icon">🧭</span>
+                <span class="nav-text">قبلة</span>
+            </button>
+        </nav>
+
+        <button id="menuFab" class="menu-fab">
+            <span>+</span>
+        </button>
+
+        <!-- Extra Tools Menu -->
+        <div id="toolsMenu" class="tools-overlay hidden">
+            <div class="tools-modal">
+                <div class="tools-grid">
+                    <button class="tool-card" data-section="tasbeeh">
+                        <div class="tool-icon">📿</div>
+                        <span>السبحة</span>
+                    </button>
+                    <button class="tool-card" data-section="zakat">
+                        <div class="tool-icon">💰</div>
+                        <span>الزكاة</span>
+                    </button>
+                    <button class="tool-card" data-section="adhkar">
+                        <div class="tool-icon">🤲</div>
+                        <span>الأدعية</span>
+                    </button>
+                    <button class="tool-card" data-section="audio">
+                        <div class="tool-icon">🎧</div>
+                        <span>الصوتيات</span>
+                    </button>
+                    <button class="tool-card" data-section="imsakia">
+                        <div class="tool-icon">📅</div>
+                        <span>الإمساكية</span>
+                    </button>
+                    <button class="tool-card" data-section="settings">
+                        <div class="tool-icon">⚙️</div>
+                        <span>الإعدادات</span>
+                    </button>
+                </div>
+                <button id="closeMenuBtn" class="close-modal-btn">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="fatwas.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
